@@ -1,0 +1,23 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ExApp.Views.AuthView"
+			 xmlns:vm="using:ExApp.ViewModels"
+             x:DataType="vm:AuthViewModel">
+ 
+	<StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="300" Spacing="10">
+		<Image Source="/Assets/Icon.png" Height="100" Width="100"/>
+		<TextBlock Text="Авторизация" HorizontalAlignment="Center"/>
+		<TextBlock Text="Логин"/>
+		<TextBox Text="{Binding Login}" Watermark="Введите логин"/>
+		<TextBlock Text="Пароль"/>
+		<TextBox Text="{Binding Password}" Watermark="Введите пароль"/>
+		<StackPanel Orientation="Horizontal" Spacing="20">
+			<Button Command="{Binding Enter}" Content="Войти" Background="#7FFF00"/>
+			<Button Command="{Binding EnterAsGuest}" Content="Войти как гость" Background="#00FA9A"/>
+		</StackPanel>
+		<TextBlock Text="{Binding Error}" Foreground="Red"/>
+	</StackPanel>
+</UserControl>

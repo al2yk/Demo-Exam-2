@@ -1,0 +1,79 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d" d:DesignWidth="800" d:DesignHeight="450"
+             x:Class="ExApp.Views.CreateView"
+			 xmlns:vm="using:ExApp.ViewModels"
+             x:DataType="vm:CreateViewModel"
+			 xmlns:convert="using:ExApp.Resources">
+	
+	
+	<Grid RowDefinitions="50,20,*">
+		<StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Spacing="15" Margin="50,0">
+			<Button Content="Назад" Command="{Binding GoBack}" HorizontalAlignment="Left"/>
+		</StackPanel>
+
+		<TextBlock Grid.Row="1" Text="Продукт" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+		<ScrollViewer Grid.Row="2" VerticalScrollBarVisibility="Visible">
+			<StackPanel Width="300" HorizontalAlignment="Center" Spacing="10">
+				<Button Content="Добавить фото" Command=""/>
+				<TextBlock Text="Артикул"/>
+				<TextBox Text="{Binding Product.Article}"/>
+
+				<TextBlock Text="Eдиница измерения"/>
+				<TextBox Text="{Binding Product.Unit}"/>
+
+				<TextBlock Text="Описание"/>
+				<TextBox Text="{Binding Product.Description}" Height="70" TextWrapping="Wrap"/>
+
+				<TextBlock Text="Цена"/>
+				<NumericUpDown Value="{Binding Product.Cost}"/>
+
+				<TextBlock Text="Скидка"/>
+				<NumericUpDown Value="{Binding Product.Sale}"/>
+
+				<TextBlock Text="Количество на складе"/>
+				<NumericUpDown Value="{Binding Product.QuantityInStock}"/>
+
+				<TextBlock Text="Тип"/>
+				<ComboBox ItemsSource="{Binding Types}" SelectedValue="{Binding SelectedType}" Width="300">
+					<ComboBox.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding Name}"/>
+						</DataTemplate>
+					</ComboBox.ItemTemplate>
+				</ComboBox>
+
+				<TextBlock Text="Категория"/>
+				<ComboBox ItemsSource="{Binding Category}" SelectedItem="{Binding SelectedCategory}" Width="300">
+					<ComboBox.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding Name}"/>
+						</DataTemplate>
+					</ComboBox.ItemTemplate>
+				</ComboBox>
+
+				<TextBlock Text="Производитель"/>
+				<ComboBox ItemsSource="{Binding Manufacturers}" SelectedItem="{Binding SelectedManufacturer}" Width="300">
+					<ComboBox.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding Name}"/>
+						</DataTemplate>
+					</ComboBox.ItemTemplate>
+				</ComboBox>
+
+				<TextBlock Text="Поставщик"/>
+				<ComboBox ItemsSource="{Binding Providers}" SelectedItem="{Binding SelectedProvider}" Width="300">
+					<ComboBox.ItemTemplate>
+						<DataTemplate>
+							<TextBlock Text="{Binding Name}"/>
+						</DataTemplate>
+					</ComboBox.ItemTemplate>
+				</ComboBox>
+				<TextBlock Text="{Binding ErrorMessage}" Foreground="Red"/>
+				<Button Command="{Binding Create}" Content="Создать"/>
+			</StackPanel>
+		</ScrollViewer>
+	</Grid>
+</UserControl>
